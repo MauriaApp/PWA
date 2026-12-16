@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Traductions anglais des widgets (langue poussee par la Webapp via
+         WidgetLocale). Repli sur values/widget.xml pour les cles absentes. -->
+    <string name="widget_planning_label">Upcoming classes</string>
+    <string name="widget_planning_description">The current class and the next ones, with their time and room</string>
+    <string name="widget_section_current">Currently</string>
+    <string name="widget_section_upcoming">Upcoming</string>
+    <string name="widget_section_tomorrow">Tomorrow</string>
+    <string name="widget_empty">No upcoming classes</string>
+
+    <string name="widget_week_label">Week</string>
+    <string name="widget_week_description">Your weekly schedule at a glance</string>
+    <string name="widget_week_empty">No classes this week</string>
+
+    <string name="widget_grades_label">Semester average</string>
+    <string name="widget_grades_description">Your overall average and your latest grades</string>
+    <string name="widget_grades_title">Average</string>
+    <string name="widget_grades_recent">Latest grades</string>
+    <string name="widget_grades_class_label">Class avg</string>
+    <string name="widget_grades_empty">No grades yet</string>
+    <string name="widget_grades_avg_short">Avg %1$s</string>
+
+    <string name="widget_type_cours_td">Class</string>
+    <string name="widget_type_ds_surv">Exam</string>
+    <string name="widget_type_auto_gere">Self-managed class</string>
+
+    <string-array name="widget_day_initials">
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+    </string-array>
+    <string name="widget_hour_label">%1$da</string>
+
+    <!-- Apercus du selecteur (suivent la langue du systeme, comme le selecteur
+         n'execute pas le provider). -->
+    <string name="widget_preview_lesson_1">Computer science</string>
+    <string name="widget_preview_lesson_2">Mathematics</string>
+    <string name="widget_preview_badge">Class</string>
+    <string name="widget_preview_date_1">Jun 11</string>
+    <string name="widget_preview_date_2">Jun 12</string>
+    <string name="widget_preview_badge_1">Maths</string>
+    <string name="widget_preview_badge_2">Physics</string>
+    <string name="widget_preview_grade_name_1">Maths Exam 2</string>
+    <string name="widget_preview_grade_name_2">Physics Exam 2</string>
+    <string name="widget_preview_avg">13.20</string>
+    <string name="widget_preview_class_avg">11.16</string>
+    <string name="widget_preview_grade_1">20.0</string>
+    <string name="widget_preview_grade_2">6.33</string>
+    <string name="widget_preview_grade_sub_1">Avg 11.22</string>
+    <string name="widget_preview_grade_sub_2">Avg 7.38</string>
+    <string name="widget_preview_hour_8">8a</string>
+    <string name="widget_preview_hour_9">9a</string>
+    <string name="widget_preview_hour_10">10a</string>
+    <string name="widget_preview_hour_11">11a</string>
+    <string name="widget_preview_hour_12">12p</string>
+    <string name="widget_preview_hour_13">1p</string>
+    <string name="widget_preview_hour_14">2p</string>
+    <string name="widget_preview_hour_15">3p</string>
+    <string name="widget_preview_hour_16">4p</string>
+    <string name="widget_preview_hour_17">5p</string>
+</resources>

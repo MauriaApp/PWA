@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Genere par scripts/gen-widget-themes.py a partir de globals.css. NE PAS EDITER A LA MAIN : relancer le script apres un changement de theme. -->
+<!-- Les RemoteViews ignorent elevation : l'ombre est simulee par des
+     couches translucides decalees vers le bas, comme shadow-md en CSS. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="3dp" android:right="3dp" android:top="5dp" android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#0F2B6440" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:left="2dp" android:right="2dp" android:top="4dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#122B6440" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:left="1dp" android:right="1dp" android:top="2dp" android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#142B6440" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFF9FBF9" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</layer-list>

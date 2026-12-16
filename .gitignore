@@ -1,0 +1,14 @@
+.idea/
+node_modules/
+.vscode/
+*.map
+.DS_Store
+.sourcemaps
+dist/
+
+
+resources/ios/**/*
+resources/android/**/*
+
+__pycache__/
+*.pyc

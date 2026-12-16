@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Variante une seule ligne du widget planning (hauteur 1 cellule).
+
+     A cette taille il n'y a plus la place pour la section "En ce moment" + la
+     liste "A venir" : on n'affiche que le cours pertinent (celui en cours, ou
+     a defaut le prochain).
+
+     Le titre vient en premier et porte le poids : c'est la seule information
+     qu'on ne peut pas sacrifier. L'horaire puis la salle se replient a sa
+     droite, et le provider masque carrement la salle sur 2 colonnes
+     (cf. PlanningWidgetProvider.buildSingleLine) — sinon les deux wrap_content
+     consomment toute la largeur et le titre est mesure a zero.
+
+     Le provider choisit ce layout via PlanningWidgetProvider.SINGLE_MAX_HEIGHT_DP. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_bg"
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/widget_single_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minWidth="48dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/widget_text"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_single_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:maxLines="1"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/widget_muted"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/widget_single_location"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:drawableStart="@drawable/ic_widget_pin"
+        android:drawablePadding="3dp"
+        android:textColor="@color/widget_muted"
+        android:textSize="12sp" />
+</LinearLayout>

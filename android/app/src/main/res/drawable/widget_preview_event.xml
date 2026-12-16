@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloc de cours des apercus : degrade du theme clair, fige.
+     Les apercus ne suivent pas le theme, le selecteur ne passe pas par le
+     provider qui applique la palette. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="45"
+        android:startColor="#3E2B55"
+        android:endColor="#6953A2" />
+    <corners android:radius="3dp" />
+</shape>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Variante "empilee" du widget planning, pour les hauteurs intermediaires
+     (trop basses pour la liste "A venir", trop hautes pour une seule ligne).
+
+     Le bloc principal decrit le *prochain* cours sur trois lignes : titre,
+     horaire, salle. Quand un cours est en train de se derouler, une ligne
+     s'ajoute au-dessus avec son intitule et une icone "en cours" — sinon on
+     ne saurait pas distinguer "tu es dedans" de "c'est le suivant".
+
+     Les ids du bloc principal sont volontairement identiques a ceux de
+     widget_planning_single pour que PlanningWidgetProvider.buildSingleLine
+     alimente les deux layouts sans se dedoubler.
+
+     Seuil : PlanningWidgetProvider.STACK_MIN_HEIGHT_DP. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_bg"
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <!-- Cours en cours : masque quand il n'y en a pas. -->
+    <LinearLayout
+        android:id="@+id/widget_single_current_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/widget_single_current_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="@color/widget_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/widget_single_current_icon"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginStart="6dp"
+            android:src="@drawable/ic_widget_progress"
+            android:contentDescription="@string/widget_section_current" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_single_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/widget_text"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_single_time"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:drawableStart="@drawable/ic_widget_clock"
+        android:drawablePadding="4dp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/widget_muted"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/widget_single_location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:drawableStart="@drawable/ic_widget_pin"
+        android:drawablePadding="4dp"
+        android:textColor="@color/widget_muted"
+        android:textSize="13sp" />
+</LinearLayout>

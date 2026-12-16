@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Surface de la grille dans l'apercu semaine : la carte blanche du theme
+     clair, sans l'ombre simulee de widget_card (inutile ici). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/widget_card" />
+    <corners android:radius="8dp" />
+</shape>

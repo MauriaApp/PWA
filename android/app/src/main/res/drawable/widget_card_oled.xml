@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Genere par scripts/gen-widget-themes.py a partir de globals.css. NE PAS EDITER A LA MAIN : relancer le script apres un changement de theme. -->
+<!-- Fond noir : pas d'ombre simulee, elle virerait au halo gris.
+     Les 5dp reserves en bas restent, pour que les paddings des
+     layouts vaillent la meme chose sur tous les themes. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF0F0F0F" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</layer-list>

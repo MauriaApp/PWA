@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Traductions espagnol des widgets (langue poussee par la Webapp via
+         WidgetLocale). Repli sur values/widget.xml pour les cles absentes. -->
+    <string name="widget_planning_label">Próximas clases</string>
+    <string name="widget_planning_description">La clase en curso y las siguientes, con su horario y su aula</string>
+    <string name="widget_section_current">En este momento</string>
+    <string name="widget_section_upcoming">Próximas clases</string>
+    <string name="widget_section_tomorrow">Mañana</string>
+    <string name="widget_empty">No hay clases próximamente</string>
+
+    <string name="widget_week_label">Semana</string>
+    <string name="widget_week_description">Tu horario de la semana de un vistazo</string>
+    <string name="widget_week_empty">No hay clases esta semana</string>
+
+    <string name="widget_grades_label">Media del semestre</string>
+    <string name="widget_grades_description">Tu media general y tus últimas notas</string>
+    <string name="widget_grades_title">Media</string>
+    <string name="widget_grades_recent">Últimas notas</string>
+    <string name="widget_grades_class_label">Media clase</string>
+    <string name="widget_grades_empty">Aún no hay notas</string>
+    <string name="widget_grades_avg_short">Med %1$s</string>
+
+    <string name="widget_type_cours_td">Clase</string>
+    <string name="widget_type_ds_surv">Examen</string>
+    <string name="widget_type_auto_gere">Clase autogestionada</string>
+
+    <string-array name="widget_day_initials">
+        <item>L</item>
+        <item>M</item>
+        <item>X</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+    </string-array>
+    <string name="widget_hour_label">%1$dh</string>
+
+    <!-- Apercus du selecteur (suivent la langue du systeme, comme le selecteur
+         n'execute pas le provider). -->
+    <string name="widget_preview_lesson_1">Informática</string>
+    <string name="widget_preview_lesson_2">Matemáticas</string>
+    <string name="widget_preview_badge">Clase</string>
+    <string name="widget_preview_date_1">11 jun</string>
+    <string name="widget_preview_date_2">12 jun</string>
+    <string name="widget_preview_badge_1">Matemáticas</string>
+    <string name="widget_preview_badge_2">Física</string>
+    <string name="widget_preview_grade_name_1">Examen 2 de Matemáticas</string>
+    <string name="widget_preview_grade_name_2">Examen 2 de Física</string>
+    <string name="widget_preview_grade_sub_1">Med 11,22</string>
+    <string name="widget_preview_grade_sub_2">Med 7,38</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vue semaine. Tout le calendrier est un bitmap dessine par
+     WeekWidgetRenderer : les RemoteViews ne savent pas positionner des blocs
+     proportionnellement a leur horaire. Le TextView ne sert qu'a l'etat vide. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_week_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:padding="10dp">
+
+    <ImageView
+        android:id="@+id/widget_week_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/widget_week_label"
+        android:scaleType="fitXY" />
+
+    <TextView
+        android:id="@+id/widget_week_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="@string/widget_week_empty"
+        android:textColor="@color/widget_muted"
+        android:textSize="13sp"
+        android:visibility="gone" />
+</FrameLayout>

@@ -1,0 +1,9 @@
+{
+  "appId": "fr.mylow.mauria",
+  "appName": "Mauria",
+  "webdir": "www",
+  "server": {
+    "url": "https://app.mauria.fr",
+    "cleartext": false
+  }
+}

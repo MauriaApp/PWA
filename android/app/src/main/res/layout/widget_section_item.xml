@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Titre de section du widget "Prochains cours" ("En ce moment",
+     "Demain"/"À venir"), en tant que ligne de la ListView scrollable.
+     Reprend le style du libelle historique de widget_planning.xml :
+     texte en couleur "purple" repeint a l'execution par WidgetSkin.
+     match_parent + gravity="start" : le launcher enveloppe chaque ligne
+     dans un conteneur dont le gravity n'est pas garanti, on force
+     l'alignement a gauche comme sur l'ancien libelle epinglé. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/item_header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:textColor="@color/widget_purple"
+    android:textSize="15sp"
+    android:textStyle="bold" />

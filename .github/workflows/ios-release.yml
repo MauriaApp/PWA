@@ -1,0 +1,125 @@
+name: iOS release
+
+on:
+  workflow_dispatch:
+    inputs:
+      marketing_version:
+        description: "App version (CFBundleShortVersionString), empty = keep the Xcode project value"
+        required: false
+        default: ""
+      build_number:
+        description: "Build number, empty = 100 + run number (must be above the last uploaded build)"
+        required: false
+        default: ""
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      TEAM_ID: Y74F6GW4CF
+      EXPECTED_URL: https://app.mauria.fr
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Guard server.url
+        run: |
+          url=$(jq -r '.server.url' capacitor.config.json)
+          cleartext=$(jq -r '.server.cleartext' capacitor.config.json)
+          if [ "$url" != "$EXPECTED_URL" ] || [ "$cleartext" != "false" ]; then
+            echo "::error::capacitor.config.json points to '$url' (cleartext=$cleartext), expected $EXPECTED_URL / false"
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Capacitor sync
+        run: npx cap sync ios
+
+      - name: Guard synced config
+        run: |
+          url=$(jq -r '.server.url' ios/App/App/capacitor.config.json)
+          if [ "$url" != "$EXPECTED_URL" ]; then
+            echo "::error::ios/App/App/capacitor.config.json points to '$url', expected $EXPECTED_URL"
+            exit 1
+          fi
+
+      - name: Write App Store Connect API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Archive
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          MARKETING_VERSION_INPUT: ${{ inputs.marketing_version }}
+          BUILD_NUMBER_INPUT: ${{ inputs.build_number }}
+        run: |
+          build="${BUILD_NUMBER_INPUT:-$((100 + GITHUB_RUN_NUMBER))}"
+          extra=("CURRENT_PROJECT_VERSION=$build")
+          if [ -n "$MARKETING_VERSION_INPUT" ]; then
+            extra+=("MARKETING_VERSION=$MARKETING_VERSION_INPUT")
+          fi
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            "${extra[@]}"
+
+      - name: Export and upload to App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>app-store-connect</string>
+              <key>destination</key>
+              <string>upload</string>
+              <key>teamID</key>
+              <string>${TEAM_ID}</string>
+              <key>signingStyle</key>
+              <string>automatic</string>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Remove API key
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8

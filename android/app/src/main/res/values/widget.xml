@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Valeurs par defaut des layouts : le theme clair.
+         Le rendu reel est repeint a l'execution par WidgetSkin a partir de
+         WidgetPalette, generee depuis globals.css pour les 7 themes. -->
+    <color name="widget_bg">#FAF9F6</color>
+    <color name="widget_card">#FFFFFF</color>
+    <color name="widget_purple">#2C1E43</color>
+    <color name="widget_text">#000000</color>
+    <color name="widget_muted">#65758B</color>
+    <color name="widget_badge_bg">#33F28136</color>
+    <color name="widget_divider">#ECEAE6</color>
+
+    <string name="widget_planning_label">Prochains cours</string>
+    <string name="widget_planning_description">Le cours en cours et les suivants, avec leur horaire et leur salle</string>
+    <string name="widget_section_current">En ce moment</string>
+    <string name="widget_section_upcoming">À venir</string>
+    <string name="widget_section_tomorrow">Demain</string>
+    <string name="widget_empty">Aucun cours à venir</string>
+
+    <string name="widget_week_label">Semaine</string>
+    <string name="widget_week_description">Votre emploi du temps de la semaine en un coup d’œil</string>
+    <string name="widget_week_empty">Aucun cours cette semaine</string>
+
+    <string name="widget_grades_label">Moyenne du semestre</string>
+    <string name="widget_grades_description">Votre moyenne générale et vos dernières notes</string>
+    <string name="widget_grades_title">Moyenne</string>
+    <string name="widget_grades_recent">Dernières notes</string>
+    <string name="widget_grades_class_label">Moy. classe</string>
+    <string name="widget_grades_empty">Aucune note pour le moment</string>
+    <string name="widget_grades_avg_short">Moy %1$s</string>
+
+    <!-- Libelles des types de cours, miroir de homePage.lessonTypes
+         (Webapp/src/locales) : garder les trois langues identiques, sinon le
+         widget et l'app ne nomment pas pareil le meme cours. Les types
+         inconnus s'affichent avec leur code brut. -->
+    <string name="widget_type_cours_td">Cours</string>
+    <string name="widget_type_ds_surv">DS</string>
+    <string name="widget_type_auto_gere">Cours auto-géré</string>
+
+    <!-- Vue semaine : initiales des jours lundi -> samedi et libelle de
+         l'heure de la gouttiere, resolus dans la langue de l'app. -->
+    <string-array name="widget_day_initials">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+    </string-array>
+    <string name="widget_hour_label">%1$dh</string>
+
+    <!-- Vert des notes dans l'apercu : la valeur du theme clair, figee.
+         La couleur reelle vient de WidgetPalette.good, hors de portee du
+         selecteur qui n'execute pas le provider. -->
+    <color name="widget_preview_good">#15803D</color>
+    <!-- Initiale du jour courant : mauria-accent-dark du theme clair. -->
+    <color name="widget_preview_accent">#B15B43</color>
+    <!-- Colonne du jour dans l'apercu semaine : planning-today-background du
+         theme clair, hsl(16 70% 80% / 0.25). -->
+    <color name="widget_preview_today">#40F0BBA8</color>
+
+    <!-- Donnees d'exemple des apercus du selecteur de widgets (widget_*_preview).
+         Le selecteur inflate le layout sans executer le provider : sans texte
+         en dur, l'apercu serait vide. -->
+    <string name="widget_preview_lesson_1">Informatique</string>
+    <string name="widget_preview_lesson_2">Mathématiques</string>
+    <string name="widget_preview_time_1">08:00 - 10:00</string>
+    <string name="widget_preview_time_2">10:00 - 12:00</string>
+    <string name="widget_preview_room">IC2 C403</string>
+    <string name="widget_preview_badge">Cours</string>
+    <string name="widget_preview_coef">×1</string>
+    <string name="widget_preview_date_1">11 juin</string>
+    <string name="widget_preview_date_2">12 juin</string>
+    <string name="widget_preview_badge_1">Maths</string>
+    <string name="widget_preview_badge_2">Physique</string>
+    <!-- Libelles des blocs de l'apercu semaine, abreges comme dans le widget. -->
+    <string name="widget_preview_block_maths">Maths</string>
+    <string name="widget_preview_block_info">Info</string>
+    <string name="widget_preview_block_phys">Phys.</string>
+    <string name="widget_preview_block_angl">Angl.</string>
+    <string name="widget_preview_block_ds">DS</string>
+    <string name="widget_preview_avg">13,20</string>
+    <string name="widget_preview_scale">/20</string>
+    <string name="widget_preview_class_avg">11,16</string>
+    <string name="widget_preview_grade_1">20,0</string>
+    <string name="widget_preview_grade_2">6,33</string>
+    <string name="widget_preview_grade_name_1">Partiel 2 de Maths</string>
+    <string name="widget_preview_grade_name_2">Partiel 2 de Physique</string>
+    <string name="widget_preview_grade_sub_1">Moy 11,22</string>
+    <string name="widget_preview_grade_sub_2">Moy 7,38</string>
+    <string name="widget_preview_day_1">L</string>
+    <string name="widget_preview_day_2">M</string>
+    <string name="widget_preview_day_3">M</string>
+    <string name="widget_preview_day_4">J</string>
+    <string name="widget_preview_day_5">V</string>
+    <string name="widget_preview_hour_8">8h</string>
+    <string name="widget_preview_hour_9">9h</string>
+    <string name="widget_preview_hour_10">10h</string>
+    <string name="widget_preview_hour_11">11h</string>
+    <string name="widget_preview_hour_12">12h</string>
+    <string name="widget_preview_hour_13">13h</string>
+    <string name="widget_preview_hour_14">14h</string>
+    <string name="widget_preview_hour_15">15h</string>
+    <string name="widget_preview_hour_16">16h</string>
+    <string name="widget_preview_hour_17">17h</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte blanche arrondie, reproduit "rounded-lg + shadow-md" de la Webapp.
+     Les RemoteViews ne supportent pas elevation/blur : l'ombre est simulee
+     par des couches translucides empilees, de plus en plus decalees vers le bas. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="3dp" android:right="3dp" android:top="5dp" android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#0F000000" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:left="2dp" android:right="2dp" android:top="4dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#12000000" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:left="1dp" android:right="1dp" android:top="2dp" android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#14000000" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/widget_card" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</layer-list>
